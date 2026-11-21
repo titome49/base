@@ -5,11 +5,8 @@
     #s10-flood { position: absolute; left: 940px; top: 520px; width: 40px; height: 40px; border-radius: 50%; background: #4a5c3d; }
     #s10-halo { position: absolute; left: 920px; top: 500px; width: 80px; height: 80px; border-radius: 50%; background: rgba(74, 92, 61, 0.18); }
     #s10-end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
-    /* Logo provisoire : remplacer par assets/logo-aslot-blanc.svg (voir README) */
-    #s10-logo { display: flex; align-items: center; gap: 28px; margin-bottom: 70px; }
-    #s10-mark { width: 120px; height: 120px; border-radius: 30px; border: 12px solid #fff; position: relative; }
-    #s10-mark i { position: absolute; left: 22px; right: 22px; bottom: 20px; height: 26px; border-radius: 8px; background: #e7dac3; }
-    #s10-word { font-size: 150px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+    /* logo officiel aslot.fr (version blanche) */
+    #s10-logo { width: 560px; height: auto; margin-bottom: 56px; }
     #s10-tag { font-size: 64px; font-weight: 800; letter-spacing: -0.03em; display: flex; gap: 22px; align-items: baseline; white-space: nowrap; }
     #s10-t2 { position: relative; color: #35422d; padding: 0 14px; }
     #s10-t2 em { position: absolute; inset: 4px 0 0 0; background: #e7dac3; border-radius: 10px; transform-origin: 0 50%; }
@@ -23,9 +20,8 @@
     <div id="s10-halo"></div>
     <div id="s10-flood"></div>
     <div id="s10-end">
-      <div id="s10-logo"><div id="s10-mark"><i></i></div><div id="s10-word">aslot</div></div>
+      <img id="s10-logo" src="assets/logo/logo-light-transparent-white.png" alt="ASLOT" />
       <div id="s10-tag"><span id="s10-t1" data-var-text="tagline1">Le stockage,</span><span id="s10-t2"><em id="s10-hl"></em><span data-var-text="tagline2">sans la gestion.</span></span></div>
-      <div id="s10-url" data-var-text="url">aslot.fr</div>
     </div>
   </div>
   <script>
@@ -47,11 +43,9 @@
       tl.to("#s10-flood", { scale: 60, duration: 0.6, ease: "power3.in" }, 0.85);
       // logo, signature, adresse
       tl.fromTo("#s10-logo", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, 1.25);
-      tl.fromTo("#s10-mark i", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 1.45);
       tl.fromTo("#s10-t1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out" }, 1.75);
       tl.fromTo("#s10-t2", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.45);
       tl.fromTo("#s10-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 2.45);
-      tl.fromTo("#s10-url", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 3.6);
       window.__timelines["s10"] = tl;
     })();
   </script>

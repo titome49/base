@@ -1,7 +1,7 @@
 <!doctype html>
 <html
   lang="fr"
-  data-composition-variables='[{"id":"tagline1","type":"string","label":"Signature ligne 1","default":"Le stockage,"},{"id":"tagline2","type":"string","label":"Signature ligne 2","default":"sans la gestion."},{"id":"url","type":"string","label":"Adresse","default":"aslot.fr"}]'
+  data-composition-variables='[{"id":"tagline1","type":"string","label":"Signature ligne 1","default":"Le stockage,"},{"id":"tagline2","type":"string","label":"Signature ligne 2","default":"sans la gestion."}]'
 >
   <head>
     <meta charset="UTF-8" />
@@ -36,7 +36,7 @@
 
       /* titres */
       .ttl { position: absolute; left: 150px; top: 330px; width: auto; }
-      .ttl-label { font-size: 26px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--olive); margin-bottom: 26px; }
+      .ttl-label { font-size: 28px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--olive); margin-bottom: 26px; }
       .ttl-mask { overflow: hidden; padding: 4px 6px 10px 0; margin-left: -2px; }
       .ttl-l1, .ttl-l2 { white-space: nowrap; font-size: 66px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; }
       .ttl-l2 { color: var(--olive); position: relative; display: inline-block; }
@@ -103,6 +103,26 @@
       <audio id="vo10" class="clip" src="assets/voice/vo10.mp3" data-start="58.8" data-duration="3.01" data-track-index="10" data-volume="1"></audio>
 
       <!-- bruitages -->
+      <audio id="fx01" class="clip" src="assets/sfx/carton-chute.mp3" data-start="1.89" data-duration="0.34" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="fx02" class="clip" src="assets/sfx/carton-chute.mp3" data-start="2.17" data-duration="0.34" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="fx03" class="clip" src="assets/sfx/carton-chute.mp3" data-start="2.45" data-duration="0.34" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="fx04" class="clip" src="assets/sfx/carton-chute.mp3" data-start="2.73" data-duration="0.34" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="fx05" class="clip" src="assets/sfx/carton-chute.mp3" data-start="3.01" data-duration="0.34" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="fx06" class="clip" src="assets/sfx/tampon.mp3" data-start="22.52" data-duration="2.04" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="fx07" class="clip" src="assets/sfx/porte-ouverture.mp3" data-start="35.05" data-duration="2.04" data-track-index="14" data-volume="0.45"></audio>
+      <audio id="fx08" class="clip" src="assets/sfx/porte-fermeture.mp3" data-start="38.94" data-duration="1.04" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="fx09" class="clip" src="assets/sfx/click-soft.mp3" data-start="41.8" data-duration="0.37" data-track-index="11" data-volume="0.18"></audio>
+      <audio id="fx10" class="clip" src="assets/sfx/click-soft.mp3" data-start="42.0" data-duration="0.37" data-track-index="12" data-volume="0.18"></audio>
+      <audio id="fx11" class="clip" src="assets/sfx/click-soft.mp3" data-start="42.2" data-duration="0.37" data-track-index="11" data-volume="0.18"></audio>
+      <audio id="fx12" class="clip" src="assets/sfx/click-soft.mp3" data-start="42.4" data-duration="0.37" data-track-index="12" data-volume="0.18"></audio>
+      <audio id="fx13" class="clip" src="assets/sfx/click-soft.mp3" data-start="42.6" data-duration="0.37" data-track-index="11" data-volume="0.18"></audio>
+      <audio id="fx14" class="clip" src="assets/sfx/click-soft.mp3" data-start="42.8" data-duration="0.37" data-track-index="12" data-volume="0.18"></audio>
+      <audio id="fx15" class="clip" src="assets/sfx/click-soft.mp3" data-start="43.0" data-duration="0.37" data-track-index="11" data-volume="0.18"></audio>
+      <audio id="fx16" class="clip" src="assets/sfx/click-soft.mp3" data-start="43.2" data-duration="0.37" data-track-index="12" data-volume="0.18"></audio>
+      <audio id="fx17" class="clip" src="assets/sfx/click-soft.mp3" data-start="43.4" data-duration="0.37" data-track-index="11" data-volume="0.18"></audio>
+      <audio id="fx18" class="clip" src="assets/sfx/click-soft.mp3" data-start="43.6" data-duration="0.37" data-track-index="12" data-volume="0.18"></audio>
+      <audio id="fx19" class="clip" src="assets/sfx/click-soft.mp3" data-start="43.8" data-duration="0.37" data-track-index="11" data-volume="0.18"></audio>
+      <audio id="fx20" class="clip" src="assets/sfx/click-soft.mp3" data-start="44.0" data-duration="0.37" data-track-index="12" data-volume="0.18"></audio>
       <audio id="sfx01" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="4.85" data-duration="0.57" data-track-index="11" data-volume="0.3"></audio>
       <audio id="sfx02" class="clip" src="assets/sfx/whoosh.mp3" data-start="5.6" data-duration="0.57" data-track-index="11" data-volume="0.3"></audio>
       <audio id="sfx03" class="clip" src="assets/sfx/pop.mp3" data-start="9.25" data-duration="0.72" data-track-index="11" data-volume="0.35"></audio>
@@ -113,8 +133,8 @@
       <audio id="sfx08" class="clip" src="assets/sfx/click-soft.mp3" data-start="16.9" data-duration="0.37" data-track-index="11" data-volume="0.4"></audio>
       <audio id="sfx09" class="clip" src="assets/sfx/chime.mp3" data-start="17.1" data-duration="2.54" data-track-index="12" data-volume="0.3"></audio>
       <audio id="sfx10" class="clip" src="assets/sfx/whoosh.mp3" data-start="20.55" data-duration="0.57" data-track-index="11" data-volume="0.3"></audio>
-      <audio id="sfx11" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="23.3" data-duration="0.57" data-track-index="11" data-volume="0.3"></audio>
-      <audio id="sfx12" class="clip" src="assets/sfx/pop.mp3" data-start="23.85" data-duration="0.72" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="sfx11" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="23.3" data-duration="0.57" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="sfx12" class="clip" src="assets/sfx/pop.mp3" data-start="23.85" data-duration="0.72" data-track-index="13" data-volume="0.35"></audio>
       <audio id="sfx13" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="28.1" data-duration="0.57" data-track-index="11" data-volume="0.3"></audio>
       <audio id="sfx14" class="clip" src="assets/sfx/pop.mp3" data-start="28.85" data-duration="0.72" data-track-index="11" data-volume="0.35"></audio>
       <audio id="sfx15" class="clip" src="assets/sfx/pop.mp3" data-start="29.0" data-duration="0.72" data-track-index="12" data-volume="0.35"></audio>
@@ -122,7 +142,6 @@
       <audio id="sfx17" class="clip" src="assets/sfx/notification.mp3" data-start="33.05" data-duration="2.46" data-track-index="12" data-volume="0.35"></audio>
       <audio id="sfx18" class="clip" src="assets/sfx/click-soft.mp3" data-start="33.85" data-duration="0.37" data-track-index="13" data-volume="0.4"></audio>
       <audio id="sfx19" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="34.7" data-duration="0.57" data-track-index="13" data-volume="0.3"></audio>
-      <audio id="sfx20" class="clip" src="assets/sfx/click.mp3" data-start="35.35" data-duration="0.37" data-track-index="13" data-volume="0.35"></audio>
       <audio id="sfx21" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="40.6" data-duration="0.57" data-track-index="11" data-volume="0.3"></audio>
       <audio id="sfx22" class="clip" src="assets/sfx/chime.mp3" data-start="44.3" data-duration="2.54" data-track-index="11" data-volume="0.3"></audio>
       <audio id="sfx23" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="46.1" data-duration="0.57" data-track-index="12" data-volume="0.3"></audio>

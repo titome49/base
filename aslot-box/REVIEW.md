@@ -1,4 +1,4 @@
-# ASLOT « Box & Conteneurs » — note de livraison v1
+# ASLOT « Box & Conteneurs » — note de livraison v2
 
 ## Choix
 - Durée portée de 52,5 s à 65 s : la voix (30,2 s) est inchangée, chaque phrase démarre à +0,8 s de sa scène, et chaque action (cartons, signature, porte, anneau, colonnes) a le temps de se poser après sa phrase.
@@ -11,11 +11,13 @@
 - Images clés regardées à 2,5 / 9,2 / 17,2 / 22,2 / 29,6 / 37 / 44,6 / 50,5 / 55,5 / 63 s.
 - Le son est mesuré, pas écouté.
 
+## v2
+- Logo officiel (aslot.fr, version blanche) en fin de film ; la ligne « aslot.fr » séparée est retirée, le logo la contient déjà.
+- Bruitages ElevenLabs ajoutés : chute de cartons (×5), tampon, déverrouillage + ouverture de porte, fermeture ; tic-tac remplacé par 12 clics doux (plan gratuit limité).
+
 ## Ce qui manque
-1. **Logo réel** : provisoire (marque dessinée + « aslot » en Montserrat). aslot.fr est bloqué depuis cet environnement et aucun fichier logo ASLOT trouvé sur le Drive.
-2. **Musique** : aucune source accessible (connecteur ElevenLabs restreint sans musique, catalogue HeyGen non connecté).
-3. **Bruitages spécifiques** (cartons, tampon, serrure, grincement, clac, tic-tac) : génération ElevenLabs refusée (« free generations busy »). Les bruitages génériques (whoosh, pop, tap, carillon, notification, scintillement) sont en place.
-4. Version sans texte et déclinaison 9:16 : non faites (options).
+1. **Musique** : connecteur ElevenLabs restreint (pas de musique), catalogue HeyGen non connecté. Fournir un morceau ou ajouter le connecteur ElevenLabs complet.
+2. Version sans texte et déclinaison 9:16 : non faites (options).
 
 ## Plan le plus faible
 Scène 9 (équipe) : la mise à jour simultanée se lit, mais les écrans restent abstraits ; avec plus de temps, un trait de synchronisation entre les deux appareils.
