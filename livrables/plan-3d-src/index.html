@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#f3efe9;overflow:hidden;font-family:"Helvetica Neue",Arial,sans-serif}
+  canvas{display:block}
+  .lbl{position:absolute;transform:translate(-50%,-50%);text-align:center;pointer-events:none;white-space:nowrap}
+  .lbl .t{font-weight:800;font-size:15px;color:#2b2f36;letter-spacing:.3px;text-shadow:0 1px 0 #fff,0 0 6px #fff}
+  .lbl .s{font-size:11px;color:#6b7078;text-shadow:0 1px 0 #fff,0 0 6px #fff}
+  .pin{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:#e8734a;color:#fff;font-weight:800;font-size:10px;line-height:24px;text-align:center;box-shadow:0 3px 8px rgba(0,0,0,.25),inset 0 -2px 0 rgba(0,0,0,.15)}
+  #title{position:absolute;left:48px;top:36px;background:rgba(243,239,233,.85);padding:12px 16px;border-radius:12px}
+  #title h1{margin:0;font-size:26px;color:#2b2f36;letter-spacing:.5px}
+  #title p{margin:6px 0 0;font-size:13px;color:#6b7078}
+  #title .bar{width:120px;height:4px;background:#e8734a;border-radius:2px;margin-top:10px}
+  #legend{position:absolute;left:48px;bottom:36px;font-size:12px;color:#2b2f36}
+  #legend div{display:flex;align-items:center;gap:8px;margin-top:6px}
+  #legend i{display:inline-block;width:14px;height:14px;border-radius:4px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+</style></head>
+<body>
+<div id="title"><h1>CONSERVATOIRE · ESPACES RÉSERVABLES</h1><p>Niveau 0 · Exemple d'implantation pour la plateforme de réservation et de contrôle d'accès</p><div class="bar"></div></div>
+<div id="legend">
+  <div><i style="background:#f4c89b"></i>Réservable en ligne par créneau</div>
+  <div><i style="background:#c9b8e8"></i>Réservable sur demande (validation)</div>
+  <div><i style="background:#cfd8e0"></i>Locaux techniques / administratifs</div>
+  <div><i style="background:#e8734a;border-radius:50%"></i>Point d'accès contrôlé</div>
+</div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const W = innerWidth, H = innerHeight;
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(devicePixelRatio);
+renderer.setSize(W,H);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#f3efe9');
+
+// Plan 44 x 22 m. x -> droite, z -> vers le bas (y du plan 2D inversé)
+const BW=44, BD=22;
+const aspect = W/H, viewH = 38;
+const camera = new THREE.OrthographicCamera(-viewH*aspect/2, viewH*aspect/2, viewH/2, -viewH/2, -200, 400);
+camera.position.set(BW/2 + 40, 36, BD/2 + 40);
+camera.lookAt(BW/2 + 1, 0, BD/2 - 2);
+camera.zoom = 1.0; camera.updateProjectionMatrix();
+
+scene.add(new THREE.HemisphereLight('#ffffff', '#d9cbb8', 1.1));
+const sun = new THREE.DirectionalLight('#fff4e6', 2.2);
+sun.position.set(BW/2 - 25, 45, BD/2 + 20);
+sun.target.position.set(BW/2, 0, BD/2);
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096,4096);
+const sc = sun.shadow.camera; sc.left=-40; sc.right=40; sc.top=40; sc.bottom=-40; sc.near=1; sc.far=150;
+sun.shadow.bias = -0.0005; sun.shadow.radius = 4;
+scene.add(sun, sun.target);
+const fill = new THREE.DirectionalLight('#dfe8ff', 0.5); fill.position.set(BW/2+30, 20, BD/2-30); scene.add(fill);
+
+const mat = (c, r=0.95) => new THREE.MeshStandardMaterial({color:c, roughness:r, metalness:0});
+function box(x,z,w,d,h,c,y=0,r=0.15){
+  const g = new RoundedBoxGeometry(w,h,d,4,Math.min(r,w/2,d/2,h/2));
+  const m = new THREE.Mesh(g, mat(c)); m.position.set(x+w/2, y+h/2, z+d/2);
+  m.castShadow = true; m.receiveShadow = true; scene.add(m); return m;
+}
+function cyl(x,z,r,h,c,y=0){
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,32), mat(c));
+  m.position.set(x,y+h/2,z); m.castShadow=true; m.receiveShadow=true; scene.add(m); return m;
+}
+
+// Socle / terrain
+box(-5,-5,BW+10,BD+10,1.2,'#e4dccf',-1.2,0.6);
+// Parvis devant l'entrée (y plan 0 => z = BD)
+box(16, BD+0.1, 12, 4, 0.25,'#d8d0c3',0,0.1);
+// Arbres
+for (const [x,z] of [[-2.5,-2.5],[-2.5,8],[-2.5,19],[46.5,-2],[46.5,12],[46.5,23.5],[8,25],[36,25],[30,-2.5]]) {
+  cyl(x,z,0.25,1.2,'#9c7a55'); const b=new THREE.Mesh(new THREE.SphereGeometry(1.4,24,24),mat('#8fbf7a')); b.position.set(x,2.4,z); b.castShadow=true; scene.add(b);
+}
+
+// Dalle du bâtiment
+box(0,0,BW,BD,0.3,'#f7f3ec',0,0.1);
+
+const COL = {music:'#f4c89b', audi:'#c9b8e8', tech:'#cfd8e0', circ:'#f9f6f1'};
+const rooms = [];
+function room(px,py,w,h,c,title,sub,code){ // coords plan 2D (y vers le haut) -> z = BD - py - h
+  const z = BD - py - h;
+  box(px+0.08, z+0.08, w-0.16, h-0.16, 0.12, c, 0.3, 0.05);
+  rooms.push({x:px+w/2, z:z+h/2, title, sub});
+  return {x:px, z};
+}
+const WALL_H = 1.9, T = 0.35, WALLC = '#ffffff';
+function wall(px,py,len,dir){ // dir 'h' : mur le long de x à la ligne y=py ; 'v' : le long de y à x=px
+  if (dir==='h') box(px - T/2, BD - py - T/2, len + T, T, WALL_H, WALLC, 0.3, 0.1);
+  else box(px - T/2, BD - py - len - T/2, T, len + T, WALL_H, WALLC, 0.3, 0.1);
+}
+function wallGap(px,py,len,dir,gaps){ // gaps: [[start,width],...] distances depuis px/py
+  let cur=0; const segs=[];
+  for (const [s,w] of gaps.sort((a,b)=>a[0]-b[0])) { segs.push([cur,s-cur]); cur=s+w; }
+  segs.push([cur,len-cur]);
+  for (const [s,l] of segs) if (l>0.01) { dir==='h' ? wall(px+s,py,l,'h') : wall(px,py+s,l,'v'); }
+  // linteau au-dessus de la porte
+  for (const [s,w] of gaps) {
+    if (dir==='h') box(px+s - T/2, BD - py - T/2, w + T, T, 0.5, WALLC, 0.3+WALL_H-0.5, 0.08);
+    else box(px - T/2, BD - py - s - w - T/2, T, w + T, 0.5, WALLC, 0.3+WALL_H-0.5, 0.08);
+  }
+}
+
+// --- Pièces
+room(16,0,12,8,COL.circ,"HALL D'ACCUEIL","Accueil · borne · casiers");
+room(0,0,9,8,COL.music,"SALLE DE RÉPÉTITION","15 musiciens · piano droit");
+room(9,0,7,8,COL.music,"STUDIO PERCUSSIONS","Batterie · timbales · marimba");
+room(28,0,5,4,COL.tech,"SANITAIRES","");
+room(28,4,5,4,COL.tech,"LOCAL TECHNIQUE","Baie réseau · accès");
+room(33,0,11,8,COL.tech,"RANGEMENT","Instruments · pupitres");
+room(0,8,44,2.5,COL.circ,"","");
+room(0,10.5,6,5.5,COL.music,"STUDIO MAO","Production · enregistrement");
+room(0,16,6,6,COL.music,"SALLE DE RÉUNION","Associations");
+room(6,10.5,10,11.5,COL.tech,"BUREAU GESTION","Planning · badges");
+room(16,10.5,28,11.5,COL.audi,"AUDITORIUM","180 places · scène · régie");
+
+// --- Murs (avec portes)
+// Extérieur
+wallGap(0,0,44,'h',[[21,1.8]]);           // façade sud, entrée P1
+wall(0,22,44,'h');                         // nord
+wall(0,0,22,'v');                          // ouest
+wallGap(44,0,22,'v',[[8.7,1.4],[15,1.4]]); // est, P10 P11
+// Couloir
+wallGap(0,8,44,'h',[[4.5,1],[12.5,1],[30,1],[38,1]]);
+wallGap(0,10.5,44,'h',[[2.5,1],[10.5,1],[20,1.4],[34,1.4]]);
+// Cloisons rangée basse
+wall(9,0,8,'v'); wall(16,0,8,'v'); wall(28,0,8,'v'); wall(33,0,8,'v'); wall(28,4,5,'h');
+// Rangée haute
+wall(6,10.5,11.5,'v'); wall(16,10.5,11.5,'v'); wallGap(0,16,6,'h',[[2.5,1]]);
+
+// --- Mobilier (pâte à modeler)
+const F = {wood:'#c89a6b', dark:'#3a3f47', soft:'#8fa8c8', white:'#fbfbfb', red:'#e07a5f', green:'#7fb28a'};
+const Z = py => BD - py; // helper: z = BD - y (bord bas d'un rect plan)
+function fbox(px,py,w,h,hh,c,r=0.2){ return box(px, BD-py-h, w, h, hh, c, 0.42, r); }
+// Salle répétition : piano, chaises en arc
+fbox(0.6,5.2,1.6,2.2,1.1,F.dark,0.25);
+for (let i=0;i<6;i++) fbox(2.4+i*1.05,0.8,0.5,0.5,0.5,F.wood,0.15);
+for (let i=0;i<5;i++) fbox(3.0+i*1.05,1.9,0.5,0.5,0.5,F.wood,0.15);
+// Percussions
+fbox(10,1,2.2,1.8,0.7,F.red,0.3); cyl(10.6,BD-1.6,0.45,0.5,F.white,0.42); cyl(11.5,BD-2.3,0.4,0.6,F.white,0.42);
+fbox(13,1,2.4,1,0.9,F.wood,0.2);
+cyl(10.6,BD-6.1,0.6,0.8,'#b58a5a',0.42); cyl(12.2,BD-6.1,0.6,0.8,'#b58a5a',0.42);
+// Hall : banque accueil, casiers, borne
+fbox(17,5.5,3.5,1.2,1.0,F.soft,0.3); fbox(25.5,1,2,4,2.0,F.soft,0.2); fbox(22.5,5.3,0.7,0.7,1.4,F.dark,0.2);
+// Rangement : étagères
+fbox(34,6.5,9,1,2.0,F.wood,0.15); fbox(34,0.6,9,1,2.0,F.wood,0.15);
+// Local technique : baie
+fbox(28.6,6,0.8,1.2,2.1,F.dark,0.1);
+// MAO
+fbox(0.5,14.9,3.0,0.8,0.75,F.wood,0.15); fbox(0.9,15.0,0.6,0.5,0.5,F.dark,0.08); fbox(2.2,15.0,0.6,0.5,0.5,F.dark,0.08);
+fbox(3.9,14.9,1.6,0.8,0.6,F.green,0.3);
+// Réunion
+fbox(1.5,20.3,3,1.1,0.75,F.wood,0.3);
+// Bureau gestion
+fbox(7,19.5,3,1.2,0.75,F.wood,0.15); fbox(12,19.5,3,1.2,0.75,F.wood,0.15);
+// Auditorium : scène, piano, gradins, régie
+fbox(36.5,12,6.5,8.5,0.6,'#d9c4a2',0.2);
+fbox(38.5,14.5,2,2.8,0.7,F.dark,0.3);
+for (let i=0;i<8;i++){ const fx=21.5+i*1.8; fbox(fx,16.6,0.5,4.6,0.6+i*0.08,'#7a6ab0',0.2); fbox(fx,11.2,0.5,4.2,0.6+i*0.08,'#7a6ab0',0.2); }
+fbox(16.6,11,2.6,1.6,0.8,F.dark,0.2);
+
+// --- Portes (battants)
+const DOORC = '#e8734a';
+const doors = [];
+function door(px,py,w,dir,label){
+  if (dir==='h') box(px, BD-py-0.08, w, 0.16, 1.6, DOORC, 0.3, 0.05);
+  else box(px-0.08, BD-py-w, 0.16, w, 1.6, DOORC, 0.3, 0.05);
+  if (label) doors.push({x: dir==='h'?px+w/2:px, z: dir==='h'?BD-py:BD-py-w/2, label});
+}
+door(21,0,1.8,'h','P1'); door(4.5,8,1,'h','P2'); door(12.5,8,1,'h','P3'); door(2.5,10.5,1,'h','P4');
+door(10.5,10.5,1,'h','P5'); door(20,10.5,1.4,'h','P6'); door(34,10.5,1.4,'h','P7'); door(30,8,1,'h','P8');
+door(38,8,1,'h','P9'); door(44,8.7,1.4,'v','P10'); door(44,15,1.4,'v','P11'); door(2.5,16,1,'h');
+
+renderer.render(scene, camera);
+
+// --- Labels HTML projetés
+function proj(x,y,z){ const v=new THREE.Vector3(x,y,z).project(camera); return [(v.x+1)/2*W, (1-v.y)/2*H]; }
+for (const r of rooms) if (r.title) {
+  const [sx,sy]=proj(r.x,-0.3,r.z); const d=document.createElement('div'); d.className='lbl';
+  d.style.left=sx+'px'; d.style.top=sy+'px'; d.innerHTML=`<div class="t">${r.title}</div><div class="s">${r.sub}</div>`; document.body.appendChild(d);
+}
+for (const p of doors) { const [sx,sy]=proj(p.x,3.0,p.z); const d=document.createElement('div'); d.className='pin'; d.style.left=sx+'px'; d.style.top=sy+'px'; d.textContent=p.label; document.body.appendChild(d); }
+window.__ready = true;
+</script>
+</body></html>
